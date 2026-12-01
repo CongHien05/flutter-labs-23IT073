@@ -3,19 +3,17 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 
 class NetworkHelper {
-  final Uri url;
+  const NetworkHelper({this.client});
 
-  const NetworkHelper(this.url);
+  final http.Client? client;
 
-  Future<Map<String, dynamic>> getData() async {
-    final response = await http.get(url).timeout(const Duration(seconds: 15));
-
-    if (response.statusCode == 200) {
-      return jsonDecode(response.body) as Map<String, dynamic>;
-    }
-
-    throw Exception(
-      'Weather request failed with status ${response.statusCode}',
+  Future<Map<String, dynamic>> getData(Uri url) async {
+    final response = await (client?.get(url) ?? http.get(url)).timeout(
+      const Duration(seconds: 12),
     );
+    if (response.statusCode != 200) {
+      throw const FormatException('Weather service returned an error.');
+    }
+    return jsonDecode(utf8.decode(response.bodyBytes)) as Map<String, dynamic>;
   }
 }

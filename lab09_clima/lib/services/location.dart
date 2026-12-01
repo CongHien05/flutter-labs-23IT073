@@ -1,22 +1,36 @@
 import 'package:geolocator/geolocator.dart';
 
-class LocationService {
-  Future<Position> getCurrentLocation() async {
-    LocationPermission permission = await Geolocator.checkPermission();
+import 'weather.dart';
 
+class LocationService {
+  const LocationService();
+
+  Future<City> getCurrentLocation() async {
+    if (!await Geolocator.isLocationServiceEnabled()) {
+      throw const FormatException('Hãy bật dịch vụ vị trí trên thiết bị.');
+    }
+    var permission = await Geolocator.checkPermission();
     if (permission == LocationPermission.denied) {
       permission = await Geolocator.requestPermission();
     }
-
-    if (permission == LocationPermission.denied) {
-      throw Exception('Location permission was denied.');
+    if (permission != LocationPermission.whileInUse &&
+        permission != LocationPermission.always) {
+      throw const FormatException(
+        'Chưa có quyền vị trí. Bạn có thể tìm theo tên thành phố.',
+      );
     }
 
-    if (permission == LocationPermission.deniedForever) {
-      throw Exception('Location permission was permanently denied.');
-    }
-
-    return Geolocator.getCurrentPosition(desiredAccuracy: LocationAccuracy.low)
-        .timeout(const Duration(seconds: 15));
+    const settings = LocationSettings(
+      accuracy: LocationAccuracy.low,
+      timeLimit: Duration(seconds: 12),
+    );
+    final position = await Geolocator.getCurrentPosition(
+      locationSettings: settings,
+    );
+    return City(
+      name: City.currentLocation,
+      latitude: position.latitude,
+      longitude: position.longitude,
+    );
   }
 }

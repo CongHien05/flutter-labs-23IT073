@@ -1,17 +1,13 @@
-# lab09_clima
+# Lab 09 — Clima
 
-A new Flutter project.
+Clima mở ở Đà Nẵng và tải thời tiết từ Open-Meteo. Có nhiệt độ, độ ẩm, gió, trạng thái hiện tại và ba ngày dự báo. Tìm thành phố theo tên, chọn đúng khu vực và lưu thành phố yêu thích trên thiết bị. Vị trí hiện tại là tùy chọn.
 
-## Getting Started
+```powershell
+cd lab09_clima
+flutter pub get
+flutter run
+```
 
-This project is a starting point for a Flutter application.
+Cần Internet để lấy thời tiết và tìm thành phố. Open-Meteo cung cấp API không cần khóa cho mục đích phi thương mại. Dự báo dựa trên mô hình thời tiết của nhà cung cấp. [Dự báo Open-Meteo](https://open-meteo.com/en/docs) · [API tìm địa danh](https://open-meteo.com/en/docs/geocoding-api).
 
-A few resources to get you started if this is your first Flutter project:
-
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+Mở `lib/services/networking.dart` và `lib/services/weather.dart` để trình bày HTTP, JSON và mã thời tiết. `lib/screens/location_screen.dart` và `lib/screens/city_screen.dart` đưa các trạng thái tải, lỗi và kết quả lên giao diện. `lib/services/favorites.dart` xử lý lưu cục bộ.
