@@ -8,6 +8,7 @@
 
 # Android
 **/.gradle/
+**/.kotlin/
 **/local.properties
 **/key.properties
 **/*.jks
