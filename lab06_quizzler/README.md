@@ -1,17 +1,11 @@
-# lab06_quizzler
+# Lab 06 — IT Quiz
 
-A new Flutter project.
+Trả lời 15 câu đúng/sai về Flutter, Dart, Git, cơ sở dữ liệu và IT cơ bản. Đọc giải thích rồi bấm tiếp. Màn hình cuối hiển thị điểm, số câu đúng, số câu sai và nút chơi lại.
 
-## Getting Started
+```powershell
+cd lab06_quizzler
+flutter pub get
+flutter run
+```
 
-This project is a starting point for a Flutter application.
-
-A few resources to get you started if this is your first Flutter project:
-
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+Mở `lib/question.dart` (model `Question`), `lib/quiz_brain.dart` (ngân hàng và điểm), `lib/main.dart` (`QuizPage` và `QuizResult`).

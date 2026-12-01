@@ -1,6 +1,13 @@
 class Question {
+  const Question({
+    required this.topic,
+    required this.text,
+    required this.answer,
+    required this.explanation,
+  });
+
+  final String topic;
   final String text;
   final bool answer;
-
-  const Question({required this.text, required this.answer});
+  final String explanation;
 }
