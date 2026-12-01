@@ -43,16 +43,16 @@ Có **14 test đạt**. APK của từng lab nằm dưới `build/app/outputs/fl
 
 | Lab | Thao tác đã quan sát | Trước chỉnh sửa | Sau chỉnh sửa |
 | --- | --- | --- | --- |
-| 01 | Mở trang Black Diamond, kiểm tra hình, tiêu đề và chú thích. | [Ảnh trước](../build/lab-review/screenshots/before/lab01_i_am_rich.png) | [Ảnh sau](../build/lab-review/screenshots/after/lab01_i_am_rich.png) |
-| 02 | Kiểm tra hồ sơ, cuộn đến GitHub và bấm sao chép. SnackBar báo đã sao chép. | [Ảnh trước](../build/lab-review/screenshots/before/lab02_micard.png) | [Ảnh sau](../build/lab-review/screenshots/after/lab02_micard.png) |
-| 03 | Gieo cả hai, xác nhận lượt tăng và đặt lại về 0. | [Ảnh trước](../build/lab-review/screenshots/before/lab03_dice.png) | [Ảnh sau](../build/lab-review/screenshots/after/lab03_dice.png) |
-| 04 | Hỏi quả cầu, xác nhận bộ đếm lên 1. | [Ảnh trước](../build/lab-review/screenshots/before/lab04_magic_8_ball.png) | [Ảnh sau](../build/lab-review/screenshots/after/lab04_magic_8_ball.png) |
-| 05 | Chạm bảy phím, kiểm tra giao diện hiển thị nốt vừa chạm. | [Ảnh trước](../build/lab-review/screenshots/before/lab05_xylophone.png) | [Ảnh sau](../build/lab-review/screenshots/after/lab05_xylophone.png) |
-| 06 | Chọn Đúng ở câu đầu, đọc giải thích rồi chuyển sang câu 2. | [Ảnh trước](../build/lab-review/screenshots/before/lab06_quizzler.png) | [Ảnh sau](../build/lab-review/screenshots/after/lab06_quizzler.png) |
-| 07 | Đi đến kết thúc qua nhánh hỏi bạn và Git conflict rồi bắt đầu lại. | [Ảnh trước](../build/lab-review/screenshots/before/lab07_destini.png) | [Ảnh sau](../build/lab-review/screenshots/after/lab07_destini.png) |
-| 08 | Tính 170 cm / 65 kg, xem 22,5 và trở lại màn nhập. | [Ảnh trước](../build/lab-review/screenshots/before/lab08_bmi_calculator.png) | [Ảnh sau](../build/lab-review/screenshots/after/lab08_bmi_calculator.png) |
-| 09 | Tải Đà Nẵng, tìm Hà Nội, lưu yêu thích qua lần mở lại và kiểm tra truy vấn không có kết quả. | Bản gốc lỗi build | [Ảnh sau](../build/lab-review/screenshots/after/lab09_clima.png) |
+| 01 | Mở trang Black Diamond, kiểm tra hình, tiêu đề và chú thích. | `before/lab01_i_am_rich.png` | `after/lab01_i_am_rich.png` |
+| 02 | Kiểm tra hồ sơ, cuộn đến GitHub và bấm sao chép. SnackBar báo đã sao chép. | `before/lab02_micard.png` | `after/lab02_micard.png` |
+| 03 | Gieo cả hai, xác nhận lượt tăng và đặt lại về 0. | `before/lab03_dice.png` | `after/lab03_dice.png` |
+| 04 | Hỏi quả cầu, xác nhận bộ đếm lên 1. | `before/lab04_magic_8_ball.png` | `after/lab04_magic_8_ball.png` |
+| 05 | Chạm bảy phím, kiểm tra giao diện hiển thị nốt vừa chạm. | `before/lab05_xylophone.png` | `after/lab05_xylophone.png` |
+| 06 | Chọn Đúng ở câu đầu, đọc giải thích rồi chuyển sang câu 2. | `before/lab06_quizzler.png` | `after/lab06_quizzler.png` |
+| 07 | Đi đến kết thúc qua nhánh hỏi bạn và Git conflict rồi bắt đầu lại. | `before/lab07_destini.png` | `after/lab07_destini.png` |
+| 08 | Tính 170 cm / 65 kg, xem 22,5 và trở lại màn nhập. | `before/lab08_bmi_calculator.png` | `after/lab08_bmi_calculator.png` |
+| 09 | Tải Đà Nẵng, tìm Hà Nội, lưu yêu thích qua lần mở lại và kiểm tra truy vấn không có kết quả. | Bản gốc lỗi build | `after/lab09_clima.png` |
 
-Ảnh và log được lưu cục bộ trong `build/lab-review/`. Lab 09 ở mốc `fc6dbae` không build được vì thiếu `lib/screens/location_screen.dart`. Tùy chọn GPS của Clima và hành vi trên iOS hoặc thiết bị vật lý chưa được xác minh.
+Log nằm trong `build/lab-review/logs/`. Các đường dẫn ảnh trong bảng tính từ thư mục `build/lab-review/screenshots/` trên máy đã kiểm thử. Git bỏ qua thư mục build này. Lab 09 ở mốc `fc6dbae` không build được vì thiếu `lib/screens/location_screen.dart`. Tùy chọn GPS của Clima và hành vi trên iOS hoặc thiết bị vật lý chưa được xác minh.
 
-Ảnh thao tác bổ sung gồm [lời giải IT Quiz](../build/lab-review/screenshots/after/lab06_quizzler-giai-thich.png), [kết thúc Destini](../build/lab-review/screenshots/after/lab07_destini-ket-thuc.png), [kết quả BMI](../build/lab-review/screenshots/after/lab08_bmi_calculator-ket-qua.png) và [tìm kiếm trống của Clima](../build/lab-review/screenshots/after/lab09_clima-khong-ket-qua.png).
+Ảnh thao tác bổ sung gồm lời giải IT Quiz (`after/lab06_quizzler-giai-thich.png`), kết thúc Destini (`after/lab07_destini-ket-thuc.png`), kết quả BMI (`after/lab08_bmi_calculator-ket-qua.png`) và tìm kiếm trống của Clima (`after/lab09_clima-khong-ket-qua.png`).

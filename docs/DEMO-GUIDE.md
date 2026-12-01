@@ -1,13 +1,13 @@
 # Hướng dẫn quay demo 9 Flutter Lab
 
-Mỗi video theo thứ tự mã nguồn → lệnh Flutter → ứng dụng → thao tác → kết quả. Bắt đầu mỗi video từ thư mục gốc. Có thể chạy `flutter pub get` trước buổi quay nếu chưa cài các gói.
+Mỗi video theo thứ tự mã nguồn → lệnh Flutter → ứng dụng → thao tác → kết quả. Mở Git Bash ở thư mục gốc trước mỗi video. Có thể chạy `flutter pub get` trước buổi quay nếu chưa cài các gói.
 
 ## Lab 01 — Black Diamond (35–45 giây)
 
 1. **Mở mã nguồn.** Mở `lib/main.dart` và trình bày `IAmRichApp`, `Scaffold`, `AppBar`, `Image.asset`. Mở thêm `pubspec.yaml` ở khai báo `images/black_diamond.png`.
 2. **Chạy Flutter.** Chạy lệnh sau từ thư mục gốc.
 
-   ```powershell
+   ```bash
    cd lab01_i_am_rich
    flutter run
    ```
@@ -23,7 +23,7 @@ Mỗi video theo thứ tự mã nguồn → lệnh Flutter → ứng dụng → 
 1. **Mở mã nguồn.** Mở `lib/main.dart` và trình bày `MiCardPage`, `SkillRow`, `_copyGitHub`.
 2. **Chạy Flutter.** Chạy lệnh sau từ thư mục gốc.
 
-   ```powershell
+   ```bash
    cd lab02_micard
    flutter run
    ```
@@ -39,14 +39,14 @@ Mỗi video theo thứ tự mã nguồn → lệnh Flutter → ứng dụng → 
 1. **Mở mã nguồn.** Mở `lib/main.dart` và trình bày `DicePage`, `_rollDice`, `_reset`, `DiceFace`.
 2. **Chạy Flutter.** Chạy lệnh sau từ thư mục gốc.
 
-   ```powershell
+   ```bash
    cd lab03_dice
    flutter run
    ```
 
 3. **Hiển thị ứng dụng.** Chờ màn hình chính xuất hiện.
-4. **Thao tác với dữ liệu mẫu.** Bấm **Gieo cả hai** 6 lần, chạm viên trái thêm 1 lần rồi bấm **Đặt lại**. Dùng các giá trị thực xuất hiện trong lần quay.
-5. **Hiển thị kết quả.** Mỗi mặt trong 1–6, tổng 2–12. Khi chạm viên trái, viên phải giữ nguyên. Sau 7 lượt, có lịch sử từ #7 đến #3. Đặt lại về hai mặt 1, 0 lượt và lịch sử trống.
+4. **Thao tác với dữ liệu mẫu.** Bấm **Gieo cả hai** 6 lần rồi chạm viên trái thêm 1 lần. Dùng các giá trị thực xuất hiện trong lần quay.
+5. **Hiển thị kết quả.** Mỗi mặt trong 1–6, tổng 2–12. Khi chạm viên trái, viên phải giữ nguyên. Sau 7 lượt, cho thấy lịch sử từ #7 đến #3 rồi bấm **Đặt lại**. Hai viên về mặt 1, bộ đếm về 0 và lịch sử trống.
 
 **Nếu được hỏi.** `Random.nextInt(6) + 1`, thay đổi trạng thái trong `setState`, cấu trúc lưu từng lượt và giới hạn danh sách.
 
@@ -55,7 +55,7 @@ Mỗi video theo thứ tự mã nguồn → lệnh Flutter → ứng dụng → 
 1. **Mở mã nguồn.** Mở `lib/main.dart` và trình bày `answers`, `_askBall`, `AnimatedSwitcher`, `OrbitPainter`.
 2. **Chạy Flutter.** Chạy lệnh sau từ thư mục gốc.
 
-   ```powershell
+   ```bash
    cd lab04_magic_8_ball
    flutter run
    ```
@@ -71,7 +71,7 @@ Mỗi video theo thứ tự mã nguồn → lệnh Flutter → ứng dụng → 
 1. **Mở mã nguồn.** Mở `lib/main.dart` để trình bày `_playSound` và `NoteKey`, `lib/note_player.dart` để trình bày `NotePlayer`, rồi mở `pubspec.yaml` ở khai báo `assets/`.
 2. **Chạy Flutter.** Chạy lệnh sau từ thư mục gốc.
 
-   ```powershell
+   ```bash
    cd lab05_xylophone
    flutter run
    ```
@@ -87,14 +87,14 @@ Mỗi video theo thứ tự mã nguồn → lệnh Flutter → ứng dụng → 
 1. **Mở mã nguồn.** Mở `lib/question.dart` để trình bày `Question`, `lib/quiz_brain.dart` để trình bày `QuizBrain.answer`, `nextQuestion`, `reset`, rồi đến `lib/main.dart` với `QuizPage` và `QuizResult`.
 2. **Chạy Flutter.** Chạy lệnh sau từ thư mục gốc.
 
-   ```powershell
+   ```bash
    cd lab06_quizzler
    flutter run
    ```
 
 3. **Hiển thị ứng dụng.** Chờ màn hình chính xuất hiện.
-4. **Thao tác với dữ liệu mẫu.** Chọn **Đúng** ở câu 1, đọc giải thích rồi bấm **Câu tiếp theo**. Ở câu 2, cũng chọn **Đúng** để minh họa đáp án sai. Trả lời 13 câu còn lại, bấm **Xem kết quả** rồi **Chơi lại**.
-5. **Hiển thị kết quả.** Câu 1 báo chính xác. Câu 2 báo chưa chính xác và giải thích `Navigator.pop`. Điểm cuối khớp số câu đã trả lời đúng. Chơi lại về câu 1 và điểm 0–0.
+4. **Thao tác với dữ liệu mẫu.** Chọn **Đúng** ở câu 1, đọc giải thích rồi bấm **Câu tiếp theo**. Ở câu 2, cũng chọn **Đúng** để minh họa đáp án sai. Trả lời 13 câu còn lại rồi bấm **Xem kết quả**.
+5. **Hiển thị kết quả.** Câu 1 báo chính xác. Câu 2 báo chưa chính xác và giải thích `Navigator.pop`. Cho thấy điểm cuối và số câu đúng, sai. Bấm **Chơi lại** để về câu 1 và điểm 0–0.
 
 **Nếu được hỏi.** Tách model khỏi giao diện, chỉ ghi nhận đáp án một lần, tiến trình tính theo số câu đã trả lời và điều hướng qua màn kết quả.
 
@@ -103,7 +103,7 @@ Mỗi video theo thứ tự mã nguồn → lệnh Flutter → ứng dụng → 
 1. **Mở mã nguồn.** Mở `lib/story.dart` với `Story` và `Choice`, `lib/story_brain.dart` với `stories`, `choose`, `restart`, rồi đến `lib/main.dart` với `StoryPage`.
 2. **Chạy Flutter.** Chạy lệnh sau từ thư mục gốc.
 
-   ```powershell
+   ```bash
    cd lab07_destini
    flutter run
    ```
@@ -119,7 +119,7 @@ Mỗi video theo thứ tự mã nguồn → lệnh Flutter → ứng dụng → 
 1. **Mở mã nguồn.** Mở `lib/main.dart` với `MeasurementInput` và `_calculate`, `lib/calculator_brain.dart` với `calculateBMI`, rồi đến `lib/result_page.dart` với `ResultPage`.
 2. **Chạy Flutter.** Chạy lệnh sau từ thư mục gốc.
 
-   ```powershell
+   ```bash
    cd lab08_bmi_calculator
    flutter run
    ```
@@ -135,7 +135,7 @@ Mỗi video theo thứ tự mã nguồn → lệnh Flutter → ứng dụng → 
 1. **Mở mã nguồn.** Mở `lib/services/networking.dart` để trình bày `NetworkHelper.getData`, `lib/services/weather.dart` với `WeatherModel` và `WeatherReport.fromJson`, và `lib/services/favorites.dart` với `FavoritesStore`. Mở `lib/screens/location_screen.dart` với `_loadWeather` và `lib/screens/city_screen.dart` với `_submit`.
 2. **Chạy Flutter.** Chạy lệnh sau từ thư mục gốc.
 
-   ```powershell
+   ```bash
    cd lab09_clima
    flutter run
    ```
