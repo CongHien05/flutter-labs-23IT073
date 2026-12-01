@@ -1,17 +1,11 @@
-# lab04_magic_8_ball
+# Lab 04 — Magic 8 Ball
 
-A new Flutter project.
+Nghĩ một câu hỏi có hoặc không, rồi chạm quả cầu hoặc nút hỏi. Quả cầu chọn trong 18 câu tiếng Việt, tránh lặp ngay câu vừa hiện và đếm lượt trong phiên. Ứng dụng chạy ngoại tuyến.
 
-## Getting Started
+```powershell
+cd lab04_magic_8_ball
+flutter pub get
+flutter run
+```
 
-This project is a starting point for a Flutter application.
-
-A few resources to get you started if this is your first Flutter project:
-
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+Mở `lib/main.dart` để trình bày `_askBall`, `AnimatedSwitcher` và `OrbitPainter`.
