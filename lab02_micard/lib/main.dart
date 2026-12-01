@@ -44,6 +44,7 @@ class MiCardPage extends StatelessWidget {
       appBar: AppBar(
         title: const Text('MiCard'),
         backgroundColor: Colors.transparent,
+        systemOverlayStyle: SystemUiOverlayStyle.dark,
       ),
       body: SafeArea(
         child: Center(
