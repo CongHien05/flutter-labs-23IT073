@@ -1,17 +1,11 @@
-# lab05_xylophone
+# Lab 05 — Xylophone
 
-A new Flutter project.
+Bảy phím Do, Re, Mi, Fa, Sol, La, Si tương ứng C5 đến B5. Chạm các phím nhanh để thử chuỗi nốt. App phản hồi trên phím và hiển thị nốt vừa chạm.
 
-## Getting Started
+```powershell
+cd lab05_xylophone
+flutter pub get
+flutter run
+```
 
-This project is a starting point for a Flutter application.
-
-A few resources to get you started if this is your first Flutter project:
-
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+`lib/main.dart` khai báo phím và tương tác. `lib/note_player.dart` tải trước một trình phát cho mỗi nốt qua `audioplayers` và giải phóng khi rời màn hình. Bảy WAV mono PCM được tổng hợp riêng, không dùng bản nhạc bên ngoài. Có thể tạo lại bằng `python tool/generate_notes.py`.
