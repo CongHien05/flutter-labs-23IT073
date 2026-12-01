@@ -1,17 +1,11 @@
-# lab08_bmi_calculator
+# Lab 08 — BMI
 
-A new Flutter project.
+Chọn chiều cao bằng cm và cân nặng bằng kg. Có thanh trượt, nút tăng giảm và màn kết quả riêng. Kết quả hiển thị số BMI trung tính, dùng để minh họa công thức.
 
-## Getting Started
+```powershell
+cd lab08_bmi_calculator
+flutter pub get
+flutter run
+```
 
-This project is a starting point for a Flutter application.
-
-A few resources to get you started if this is your first Flutter project:
-
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+Mở `lib/main.dart` (widget `MeasurementInput`), `lib/calculator_brain.dart` (giới hạn đầu vào và công thức), `lib/result_page.dart` (kết quả và quay về). Với 170 cm và 65 kg, màn hình hiển thị 22,5.

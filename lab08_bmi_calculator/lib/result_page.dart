@@ -1,105 +1,81 @@
 import 'package:flutter/material.dart';
 
 class ResultPage extends StatelessWidget {
-  final String bmiResult;
-  final String resultText;
-  final String interpretation;
-
   const ResultPage({
     super.key,
-    required this.bmiResult,
-    required this.resultText,
-    required this.interpretation,
+    required this.bmi,
+    required this.height,
+    required this.weight,
   });
+
+  final double bmi;
+  final int height;
+  final int weight;
 
   @override
   Widget build(BuildContext context) {
-    final resultColor = resultText == 'NORMAL'
-        ? Colors.greenAccent
-        : Colors.orangeAccent;
-
     return Scaffold(
-      backgroundColor: const Color(0xFF0A0E21),
-      appBar: AppBar(
-        backgroundColor: const Color(0xFF0A0E21),
-        foregroundColor: Colors.white,
-        title: const Text(
-          'BMI RESULT',
-          style: TextStyle(fontWeight: FontWeight.bold),
-        ),
-      ),
+      appBar: AppBar(title: const Text('Kết quả BMI')),
       body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(20),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              const Text(
-                'Your Result',
-                style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 38,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-              const SizedBox(height: 25),
-              Expanded(
-                child: Container(
-                  padding: const EdgeInsets.all(24),
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 510),
+            child: ListView(
+              shrinkWrap: true,
+              padding: const EdgeInsets.all(22),
+              children: [
+                Container(
+                  padding: const EdgeInsets.all(22),
                   decoration: BoxDecoration(
-                    color: const Color(0xFF1D1E33),
-                    borderRadius: BorderRadius.circular(18),
+                    color: const Color(0xFFE1EDFA),
+                    borderRadius: BorderRadius.circular(14),
                   ),
                   child: Column(
-                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                     children: [
-                      Text(
-                        resultText,
+                      const Text(
+                        'Chỉ số BMI',
                         style: TextStyle(
-                          color: resultColor,
-                          fontSize: 22,
-                          fontWeight: FontWeight.bold,
+                          fontSize: 21,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(
+                          bmi.toStringAsFixed(1).replaceAll('.', ','),
+                          style: const TextStyle(
+                            color: Color(0xFF133568),
+                            fontSize: 74,
+                            fontWeight: FontWeight.w800,
+                          ),
                         ),
                       ),
                       Text(
-                        bmiResult,
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontSize: 80,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                      Text(
-                        interpretation,
+                        '$height cm · $weight kg',
                         textAlign: TextAlign.center,
-                        style: const TextStyle(
-                          color: Colors.white70,
-                          fontSize: 20,
-                          height: 1.5,
-                        ),
+                        style: const TextStyle(fontSize: 17),
                       ),
                     ],
                   ),
                 ),
-              ),
-              const SizedBox(height: 20),
-              SizedBox(
-                height: 60,
-                child: ElevatedButton(
-                  onPressed: () {
-                    Navigator.pop(context);
-                  },
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFFEB1555),
-                    foregroundColor: Colors.white,
-                  ),
-                  child: const Text(
-                    'RE-CALCULATE',
-                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-                  ),
+                const SizedBox(height: 20),
+                const Text(
+                  'Công thức: cân nặng (kg) / chiều cao² (m²).',
+                  style: TextStyle(fontSize: 16),
                 ),
-              ),
-            ],
+                const SizedBox(height: 12),
+                const Text(
+                  'BMI là chỉ số tham khảo, không dùng để chẩn đoán sức khỏe. Với trẻ em và thanh thiếu niên, cách diễn giải BMI còn phụ thuộc vào tuổi và giới tính.',
+                  style: TextStyle(fontSize: 16, height: 1.5),
+                ),
+                const SizedBox(height: 24),
+                OutlinedButton.icon(
+                  onPressed: () => Navigator.pop(context),
+                  icon: const Icon(Icons.restart_alt),
+                  label: const Text('Tính lại'),
+                ),
+              ],
+            ),
           ),
         ),
       ),

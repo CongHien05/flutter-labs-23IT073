@@ -1,27 +1,32 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lab08_bmi_calculator/main.dart';
 
 void main() {
-  testWidgets('BMI calculator displays input controls', (tester) async {
+  testWidgets('Inputs, neutral result and recalculation work on narrow view', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(320, 600);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
     await tester.pumpWidget(const BmiApp());
-
-    expect(find.text('BMI CALCULATOR'), findsOneWidget);
-    expect(find.text('MALE'), findsOneWidget);
-    expect(find.text('FEMALE'), findsOneWidget);
-    expect(find.text('HEIGHT'), findsOneWidget);
-    expect(find.text('WEIGHT'), findsOneWidget);
-    expect(find.text('AGE'), findsOneWidget);
-    expect(find.text('CALCULATE'), findsOneWidget);
-  });
-
-  testWidgets('Calculate button opens result page', (tester) async {
-    await tester.pumpWidget(const BmiApp());
-
-    await tester.tap(find.text('CALCULATE'));
+    expect(find.byType(Slider), findsNWidgets(2));
+    await tester.tap(find.byTooltip('Tăng cân nặng'));
+    await tester.pump();
+    expect(find.text('66 kg'), findsOneWidget);
+    final calculate = find.text('Tính BMI');
+    await tester.scrollUntilVisible(calculate.hitTestable(), 125);
+    await tester.tap(calculate);
     await tester.pumpAndSettle();
-
-    expect(find.text('BMI RESULT'), findsOneWidget);
-    expect(find.text('Your Result'), findsOneWidget);
-    expect(find.text('RE-CALCULATE'), findsOneWidget);
+    expect(find.text('22,8'), findsOneWidget);
+    expect(find.text('170 cm · 66 kg'), findsOneWidget);
+    expect(find.textContaining('chỉ số tham khảo'), findsOneWidget);
+    final again = find.text('Tính lại');
+    await tester.scrollUntilVisible(again.hitTestable(), 125);
+    await tester.tap(again);
+    await tester.pumpAndSettle();
+    expect(find.text('66 kg'), findsOneWidget);
+    expect(tester.takeException(), isNull);
   });
 }

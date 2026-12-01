@@ -3,21 +3,24 @@ import 'package:flutter/material.dart';
 import 'calculator_brain.dart';
 import 'result_page.dart';
 
-void main() {
-  runApp(const BmiApp());
-}
-
-enum Gender { male, female }
+void main() => runApp(const BmiApp());
 
 class BmiApp extends StatelessWidget {
   const BmiApp({super.key});
+
+  static const blue = Color(0xFF2159A6);
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      title: 'BMI Calculator',
-      theme: ThemeData(useMaterial3: true),
+      title: 'BMI',
+      theme: ThemeData(
+        colorScheme: ColorScheme.fromSeed(seedColor: blue)
+            .copyWith(primary: blue),
+        scaffoldBackgroundColor: const Color(0xFFF4F8FD),
+        appBarTheme: const AppBarTheme(backgroundColor: Color(0xFFE1EDFA)),
+      ),
       home: const BmiInputPage(),
     );
   }
@@ -31,116 +34,17 @@ class BmiInputPage extends StatefulWidget {
 }
 
 class _BmiInputPageState extends State<BmiInputPage> {
-  Gender? _selectedGender;
-
   int _height = 170;
   int _weight = 65;
-  int _age = 20;
 
   void _calculate() {
-    final calculator = CalculatorBrain(height: _height, weight: _weight);
-
-    final bmi = calculator.calculateBMI();
-
-    Navigator.push(
+    final height = _height;
+    final weight = _weight;
+    final bmi = CalculatorBrain(height: height, weight: weight).calculateBMI();
+    Navigator.push<void>(
       context,
       MaterialPageRoute(
-        builder: (context) => ResultPage(
-          bmiResult: bmi.toStringAsFixed(1),
-          resultText: calculator.getResult(),
-          interpretation: calculator.getInterpretation(),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildGenderCard({
-    required Gender gender,
-    required IconData icon,
-    required String label,
-  }) {
-    final selected = _selectedGender == gender;
-
-    return Expanded(
-      child: GestureDetector(
-        onTap: () {
-          setState(() {
-            _selectedGender = gender;
-          });
-        },
-        child: Container(
-          decoration: BoxDecoration(
-            color: selected ? const Color(0xFF30304A) : const Color(0xFF1D1E33),
-            borderRadius: BorderRadius.circular(16),
-            border: selected
-                ? Border.all(color: const Color(0xFFEB1555), width: 2)
-                : null,
-          ),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Icon(icon, size: 70, color: Colors.white),
-              const SizedBox(height: 10),
-              Text(
-                label,
-                style: const TextStyle(color: Colors.white70, fontSize: 18),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildNumberCard({
-    required String title,
-    required int value,
-    required VoidCallback onDecrease,
-    required VoidCallback onIncrease,
-  }) {
-    return Expanded(
-      child: Container(
-        decoration: BoxDecoration(
-          color: const Color(0xFF1D1E33),
-          borderRadius: BorderRadius.circular(16),
-        ),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Text(
-              title,
-              style: const TextStyle(color: Colors.white70, fontSize: 17),
-            ),
-            Text(
-              '$value',
-              style: const TextStyle(
-                color: Colors.white,
-                fontSize: 42,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                FloatingActionButton.small(
-                  heroTag: '$title-minus',
-                  onPressed: onDecrease,
-                  backgroundColor: const Color(0xFF4C4F5E),
-                  foregroundColor: Colors.white,
-                  child: const Icon(Icons.remove),
-                ),
-                const SizedBox(width: 12),
-                FloatingActionButton.small(
-                  heroTag: '$title-plus',
-                  onPressed: onIncrease,
-                  backgroundColor: const Color(0xFF4C4F5E),
-                  foregroundColor: Colors.white,
-                  child: const Icon(Icons.add),
-                ),
-              ],
-            ),
-          ],
-        ),
+        builder: (_) => ResultPage(bmi: bmi, height: height, weight: weight),
       ),
     );
   }
@@ -148,153 +52,146 @@ class _BmiInputPageState extends State<BmiInputPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF0A0E21),
-      appBar: AppBar(
-        backgroundColor: const Color(0xFF0A0E21),
-        foregroundColor: Colors.white,
-        centerTitle: true,
-        title: const Text(
-          'BMI CALCULATOR',
-          style: TextStyle(fontWeight: FontWeight.bold),
+      appBar: AppBar(title: const Text('BMI')),
+      body: SafeArea(
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 510),
+            child: ListView(
+              padding: const EdgeInsets.fromLTRB(22, 26, 22, 28),
+              children: [
+                const Text(
+                  'Tính chỉ số BMI',
+                  style: TextStyle(
+                    color: Color(0xFF133568),
+                    fontSize: 32,
+                    height: 1.12,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+                const SizedBox(height: 10),
+                const Text(
+                  'Dùng thanh trượt để chọn nhanh, rồi bấm − hoặc + để chỉnh từng đơn vị.',
+                  style: TextStyle(fontSize: 16, height: 1.45),
+                ),
+                const SizedBox(height: 24),
+                MeasurementInput(
+                  label: 'Chiều cao',
+                  unit: 'cm',
+                  value: _height,
+                  min: CalculatorBrain.minHeight,
+                  max: CalculatorBrain.maxHeight,
+                  onChanged: (value) => setState(() => _height = value),
+                ),
+                const SizedBox(height: 14),
+                MeasurementInput(
+                  label: 'Cân nặng',
+                  unit: 'kg',
+                  value: _weight,
+                  min: CalculatorBrain.minWeight,
+                  max: CalculatorBrain.maxWeight,
+                  onChanged: (value) => setState(() => _weight = value),
+                ),
+                const SizedBox(height: 22),
+                FilledButton(
+                  onPressed: _calculate,
+                  style: FilledButton.styleFrom(
+                    minimumSize: const Size.fromHeight(52),
+                  ),
+                  child: const Text('Tính BMI'),
+                ),
+              ],
+            ),
+          ),
         ),
       ),
-      body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(14),
-          child: Column(
+    );
+  }
+}
+
+class MeasurementInput extends StatelessWidget {
+  const MeasurementInput({
+    super.key,
+    required this.label,
+    required this.unit,
+    required this.value,
+    required this.min,
+    required this.max,
+    required this.onChanged,
+  });
+
+  final String label;
+  final String unit;
+  final int value;
+  final int min;
+  final int max;
+  final ValueChanged<int> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.fromLTRB(14, 9, 14, 14),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        border: Border.all(color: const Color(0xFFCDDEF3)),
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Wrap(
+            spacing: 10,
+            crossAxisAlignment: WrapCrossAlignment.center,
             children: [
-              Expanded(
-                child: Row(
-                  children: [
-                    _buildGenderCard(
-                      gender: Gender.male,
-                      icon: Icons.male,
-                      label: 'MALE',
-                    ),
-                    const SizedBox(width: 12),
-                    _buildGenderCard(
-                      gender: Gender.female,
-                      icon: Icons.female,
-                      label: 'FEMALE',
-                    ),
-                  ],
+              Text(
+                label,
+                style: const TextStyle(
+                  fontSize: 17,
+                  fontWeight: FontWeight.bold,
                 ),
               ),
-              const SizedBox(height: 8),
-              Expanded(
-                child: Container(
-                  width: double.infinity,
-                  decoration: BoxDecoration(
-                    color: const Color(0xFF1D1E33),
-                    borderRadius: BorderRadius.circular(16),
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  IconButton(
+                    tooltip: 'Giảm ${label.toLowerCase()}',
+                    onPressed: value > min ? () => onChanged(value - 1) : null,
+                    icon: const Icon(Icons.remove),
                   ),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      const Text(
-                        'HEIGHT',
-                        style: TextStyle(color: Colors.white70, fontSize: 17),
-                      ),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        crossAxisAlignment: CrossAxisAlignment.baseline,
-                        textBaseline: TextBaseline.alphabetic,
-                        children: [
-                          Text(
-                            '$_height',
-                            style: const TextStyle(
-                              color: Colors.white,
-                              fontSize: 48,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                          const Text(
-                            ' cm',
-                            style: TextStyle(
-                              color: Colors.white70,
-                              fontSize: 18,
-                            ),
-                          ),
-                        ],
-                      ),
-                      Slider(
-                        value: _height.toDouble(),
-                        min: 120,
-                        max: 220,
-                        activeColor: const Color(0xFFEB1555),
-                        inactiveColor: Colors.white24,
-                        onChanged: (value) {
-                          setState(() {
-                            _height = value.round();
-                          });
-                        },
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-              const SizedBox(height: 8),
-              Expanded(
-                child: Row(
-                  children: [
-                    _buildNumberCard(
-                      title: 'WEIGHT',
-                      value: _weight,
-                      onDecrease: () {
-                        if (_weight > 1) {
-                          setState(() {
-                            _weight--;
-                          });
-                        }
-                      },
-                      onIncrease: () {
-                        setState(() {
-                          _weight++;
-                        });
-                      },
-                    ),
-                    const SizedBox(width: 12),
-                    _buildNumberCard(
-                      title: 'AGE',
-                      value: _age,
-                      onDecrease: () {
-                        if (_age > 1) {
-                          setState(() {
-                            _age--;
-                          });
-                        }
-                      },
-                      onIncrease: () {
-                        setState(() {
-                          _age++;
-                        });
-                      },
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(height: 8),
-              SizedBox(
-                width: double.infinity,
-                height: 62,
-                child: ElevatedButton(
-                  onPressed: _calculate,
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFFEB1555),
-                    foregroundColor: Colors.white,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(14),
+                  Text(
+                    '$value $unit',
+                    style: const TextStyle(
+                      fontSize: 21,
+                      fontWeight: FontWeight.w700,
+                      color: BmiApp.blue,
                     ),
                   ),
-                  child: const Text(
-                    'CALCULATE',
-                    style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                  IconButton(
+                    tooltip: 'Tăng ${label.toLowerCase()}',
+                    onPressed: value < max ? () => onChanged(value + 1) : null,
+                    icon: const Icon(Icons.add),
                   ),
-                ),
+                ],
               ),
             ],
           ),
-        ),
+          Semantics(
+            label: label,
+            child: Slider(
+              value: value.toDouble(),
+              min: min.toDouble(),
+              max: max.toDouble(),
+              divisions: max - min,
+              label: '$value $unit',
+              semanticFormatterCallback: (value) => '${value.round()} $unit',
+              onChanged: (value) => onChanged(value.round()),
+            ),
+          ),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [Text('$min $unit'), Text('$max $unit')],
+          ),
+        ],
       ),
     );
   }

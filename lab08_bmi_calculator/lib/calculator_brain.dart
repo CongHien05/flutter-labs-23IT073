@@ -1,35 +1,18 @@
 class CalculatorBrain {
+  const CalculatorBrain({required this.height, required this.weight});
+
+  static const minHeight = 100;
+  static const maxHeight = 230;
+  static const minWeight = 20;
+  static const maxWeight = 250;
+
   final int height;
   final int weight;
 
-  const CalculatorBrain({required this.height, required this.weight});
-
   double calculateBMI() {
-    final heightInMeters = height / 100;
-    return weight / (heightInMeters * heightInMeters);
-  }
-
-  String getResult() {
-    final bmi = calculateBMI();
-
-    if (bmi >= 25) {
-      return 'OVERWEIGHT';
-    } else if (bmi >= 18.5) {
-      return 'NORMAL';
-    } else {
-      return 'UNDERWEIGHT';
-    }
-  }
-
-  String getInterpretation() {
-    final bmi = calculateBMI();
-
-    if (bmi >= 25) {
-      return 'Your BMI is above the normal range. Try to exercise more and maintain a balanced diet.';
-    } else if (bmi >= 18.5) {
-      return 'You have a normal body weight. Great job!';
-    } else {
-      return 'Your BMI is below the normal range. Consider improving your nutrition.';
-    }
+    RangeError.checkValueInInterval(height, minHeight, maxHeight, 'height');
+    RangeError.checkValueInInterval(weight, minWeight, maxWeight, 'weight');
+    final meters = height / 100;
+    return weight / (meters * meters);
   }
 }
