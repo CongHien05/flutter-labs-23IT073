@@ -1,17 +1,11 @@
-# lab07_destini
+# Lab 07 — 24 giờ trước deadline
 
-A new Flutter project.
+Sinh viên CNTT còn đúng 24 giờ để sửa app và nộp đồ án. Có 13 nút truyện, 4 kết thúc, lựa chọn xử lý lỗi hoặc hỏi bạn và nút bắt đầu lại.
 
-## Getting Started
+```powershell
+cd lab07_destini
+flutter pub get
+flutter run
+```
 
-This project is a starting point for a Flutter application.
-
-A few resources to get you started if this is your first Flutter project:
-
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+Mở `lib/story.dart`, `lib/story_brain.dart` và `lib/main.dart` để giải thích cách mỗi lựa chọn dẫn tới nút kế tiếp. Test đi qua toàn bộ các đường dẫn từ nút đầu.
