@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
-void main() {
-  runApp(const MyApp());
-}
+void main() => runApp(const MyApp());
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
@@ -12,7 +11,10 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'MiCard',
-      theme: ThemeData(useMaterial3: true),
+      theme: ThemeData(
+        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF496C51)),
+        scaffoldBackgroundColor: const Color(0xFFF5F2E9),
+      ),
       home: const MiCardPage(),
     );
   }
@@ -21,76 +23,110 @@ class MyApp extends StatelessWidget {
 class MiCardPage extends StatelessWidget {
   const MiCardPage({super.key});
 
+  static const github = 'CongHien05';
+  static const green = Color(0xFF284B36);
+
+  Future<void> _copyGitHub(BuildContext context) async {
+    await Clipboard.setData(
+      const ClipboardData(text: 'https://github.com/$github'),
+    );
+    if (!context.mounted) return;
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        const SnackBar(content: Text('Đã sao chép liên kết GitHub')),
+      );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF1565C0),
       appBar: AppBar(
-        backgroundColor: const Color(0xFF0D47A1),
-        foregroundColor: Colors.white,
-        centerTitle: true,
-        title: const Text(
-          'MiCard',
-          style: TextStyle(fontWeight: FontWeight.bold),
-        ),
+        title: const Text('MiCard'),
+        backgroundColor: Colors.transparent,
       ),
       body: SafeArea(
         child: Center(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.all(24),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 520),
+            child: ListView(
+              padding: const EdgeInsets.fromLTRB(24, 18, 24, 28),
               children: [
-                const CircleAvatar(
-                  radius: 65,
-                  backgroundImage: AssetImage('images/avatar.jpg'),
+                Center(
+                  child: Container(
+                    width: 130,
+                    height: 130,
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      color: const Color(0xFF4C6C50),
+                      borderRadius: BorderRadius.circular(22),
+                    ),
+                    child: const Text(
+                      'CH',
+                      style: TextStyle(
+                        fontFamily: 'serif',
+                        fontSize: 56,
+                        color: Color(0xFFFFF9E9),
+                      ),
+                    ),
+                  ),
                 ),
-
-                const SizedBox(height: 20),
-
+                const SizedBox(height: 22),
                 const Text(
-                  'Nguyễn Quốc khánh',
+                  'Phạm Công Hiền',
                   textAlign: TextAlign.center,
                   style: TextStyle(
-                    fontSize: 30,
-                    fontWeight: FontWeight.bold,
-                    color: Colors.white,
+                    fontSize: 31,
+                    height: 1.12,
+                    fontWeight: FontWeight.w800,
+                    color: green,
                   ),
                 ),
-
                 const SizedBox(height: 8),
-
                 const Text(
-                  'FLUTTER DEVELOPER',
-                  style: TextStyle(
-                    fontSize: 17,
-                    letterSpacing: 2,
-                    fontWeight: FontWeight.w500,
-                    color: Colors.white70,
+                  'Sinh viên CNTT · 23IT073',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(fontSize: 16),
+                ),
+                const SizedBox(height: 12),
+                const Text(
+                  'Đại học Công nghệ Thông tin và Truyền thông Việt – Hàn',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(fontSize: 16, height: 1.4),
+                ),
+                const SizedBox(height: 8),
+                const Text(
+                  'Phát triển ứng dụng di động đa nền tảng (1)',
+                  textAlign: TextAlign.center,
+                ),
+                const SizedBox(height: 20),
+                const Divider(),
+                const Padding(
+                  padding: EdgeInsets.symmetric(vertical: 8),
+                  child: Text(
+                    'Kỹ năng',
+                    style: TextStyle(
+                      fontSize: 19,
+                      fontWeight: FontWeight.bold,
+                      color: green,
+                    ),
                   ),
                 ),
-
-                const SizedBox(height: 20),
-
-                const SizedBox(
-                  width: 180,
-                  child: Divider(color: Colors.white70, thickness: 1),
+                const SkillRow(icon: Icons.widgets_outlined, label: 'Flutter'),
+                const SkillRow(icon: Icons.code, label: 'Dart'),
+                const SkillRow(icon: Icons.merge_type, label: 'Git'),
+                const Divider(height: 28),
+                ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  leading: const Icon(Icons.terminal, color: green),
+                  title: const Text('GitHub'),
+                  subtitle: const Text(github),
+                  trailing: IconButton(
+                    tooltip: 'Sao chép liên kết GitHub',
+                    onPressed: () => _copyGitHub(context),
+                    icon: const Icon(Icons.copy, color: green),
+                  ),
                 ),
-
-                const SizedBox(height: 20),
-
-                _buildInfoCard(icon: Icons.badge, text: '23IT126'),
-
-                const SizedBox(height: 12),
-
-                _buildInfoCard(
-                  icon: Icons.school,
-                  text: 'Phát triển ứng dụng di động đa nền tảng',
-                ),
-
-                const SizedBox(height: 12),
-
-                _buildInfoCard(icon: Icons.code, text: 'Flutter & Dart'),
               ],
             ),
           ),
@@ -98,16 +134,24 @@ class MiCardPage extends StatelessWidget {
       ),
     );
   }
+}
 
-  Widget _buildInfoCard({required IconData icon, required String text}) {
-    return Card(
-      margin: EdgeInsets.zero,
+class SkillRow extends StatelessWidget {
+  const SkillRow({super.key, required this.icon, required this.label});
+
+  final IconData icon;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 6),
       child: ListTile(
-        leading: Icon(icon, color: const Color(0xFF1565C0)),
-        title: Text(
-          text,
-          style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w500),
-        ),
+        dense: true,
+        leading: Icon(icon, color: MiCardPage.green),
+        title: Text(label),
+        tileColor: const Color(0xFFE9E9DD),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(9)),
       ),
     );
   }

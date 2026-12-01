@@ -1,17 +1,11 @@
-# lab02_micard
+# Lab 02 — MiCard
 
-A new Flutter project.
+Thẻ sinh viên Phạm Công Hiền · 23IT073. Avatar chữ CH, thông tin trường và học phần, ba kỹ năng liên quan tới lab và nút sao chép liên kết GitHub.
 
-## Getting Started
+```powershell
+cd lab02_micard
+flutter pub get
+flutter run
+```
 
-This project is a starting point for a Flutter application.
-
-A few resources to get you started if this is your first Flutter project:
-
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+Mở `lib/main.dart` để trình bày `MiCardPage`, widget `SkillRow` tái sử dụng và phản hồi `SnackBar`.
