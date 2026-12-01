@@ -1,17 +1,11 @@
-# lab03_dice
+# Lab 03 — Dice
 
-A new Flutter project.
+Bàn xúc xắc hai viên. Gieo riêng mỗi viên bằng cách chạm mặt xúc xắc, hoặc gieo cả hai. Mỗi thao tác tính một lượt. Lịch sử giữ năm lượt gần nhất và có thể đặt lại.
 
-## Getting Started
+```powershell
+cd lab03_dice
+flutter pub get
+flutter run
+```
 
-This project is a starting point for a Flutter application.
-
-A few resources to get you started if this is your first Flutter project:
-
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+Trong `lib/main.dart`, `DiceFace` sắp xếp chấm bằng widget, còn `DicePage` cập nhật kết quả và lịch sử với `setState`.
